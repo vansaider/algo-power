@@ -92,7 +92,16 @@ public class TwoSum {
   }
 
   public static int[] valuesTwoSumOnMap(int[] nums, int target) {
-
+    HashMap<Integer, Integer> indexesByValues = new HashMap<>();
+    for (int i = 0; i < nums.length; i++) {
+      int needed = target - nums[i];
+      if (indexesByValues.containsKey(needed)) {
+        return new int[] {indexesByValues.get(needed), i};
+      } else {
+        indexesByValues.put(nums[i], i);
+      }
+    }
+    return null;
   }
 
 }
